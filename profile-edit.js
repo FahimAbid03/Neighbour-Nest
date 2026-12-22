@@ -3,8 +3,9 @@ byId('name').value = demo.account.name;
 byId('email').value = demo.account.email;
 byId('building').value = demo.account.building;
 
-form.addEventListener('submit', function (event) {
+form.addEventListener('submit', async function (event) {
   event.preventDefault();
+  if (event.currentTarget.dataset.validating === 'yes') return;
   clearErrors();
   let valid = true;
 
@@ -36,7 +37,8 @@ form.addEventListener('submit', function (event) {
     }
   }
 
-  if (valid) {
+  const serverValid = await validateWithPHP(event.currentTarget);
+  if (valid && serverValid) {
     demo.account.name = value('name');
     demo.account.email = value('email');
     demo.account.building = value('building');

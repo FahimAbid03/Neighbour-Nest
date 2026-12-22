@@ -9,7 +9,7 @@
   <script src="shared/common.js" defer></script>
   <script src="login.js" defer></script>
 </head>
-<body data-page="login" data-module="FAHIM">
+<body data-page="login" data-module="FULL">
 <main class="public">
   <div class="public-brand">
     <a class="brand" href="index.html">Neighbour<span>Nest</span></a>
@@ -20,20 +20,20 @@
   <section class="public-card">
     <h1>Welcome back</h1>
     <p class="subtitle">Log in to your community account.</p>
-    <form id="loginForm" novalidate>
+    <form id="loginForm" method="post" action="login-validation.php" novalidate>
       <div class="form-group">
         <label for="email">Email address</label>
-        <input id="email" type="email" placeholder="asha@example.com" aria-describedby="emailError">
+        <input id="email" name="email" type="email" placeholder="asha@example.com" aria-describedby="emailError">
         <span class="error" id="emailError" aria-live="polite"></span>
       </div>
       <div class="form-group">
         <label for="password">Password</label>
-        <input id="password" type="password" placeholder="At least 8 characters" aria-describedby="passwordError">
+        <input id="password" name="password" type="password" placeholder="At least 8 characters" aria-describedby="passwordError">
         <span class="error" id="passwordError" aria-live="polite"></span>
       </div>
       <button class="btn" type="submit">Log in</button>
     </form>
-    <p class="note">Demo login accepts any valid email and a password of at least 8 characters. Approved sign-ins open Profile in this module.</p>
+    <p class="note">Demo login accepts any valid email and a password of at least 8 characters.</p>
     <p class="note">New here? <a href="register.html">Create an account</a></p>
     <a class="btn secondary small" href="index.html">Back to home</a>
   </section>

@@ -9,7 +9,7 @@
   <script src="shared/common.js" defer></script>
   <script src="pending-profile.js" defer></script>
 </head>
-<body data-page="pending-profile" data-module="FAHIM">
+<body data-page="pending-profile" data-module="FULL">
 <main class="public">
   <div class="public-brand">
     <a class="brand" href="index.html">Neighbour<span>Nest</span></a>
@@ -20,15 +20,15 @@
   <section class="public-card">
     <h1>Edit your request</h1>
     <p class="muted">Update the name and building on your membership request.</p>
-    <form id="pendingForm" novalidate>
+    <form id="pendingForm" method="post" action="pending-profile-validation.php" novalidate>
       <div class="form-group">
         <label for="name">Full name</label>
-        <input id="name" type="text" placeholder="Your full name" aria-describedby="nameError">
+        <input id="name" name="name" type="text" placeholder="Your full name" aria-describedby="nameError">
         <span class="error" id="nameError" aria-live="polite"></span>
       </div>
       <div class="form-group">
         <label for="building">Building or block</label>
-        <input id="building" type="text" placeholder="e.g. Block A" aria-describedby="buildingError">
+        <input id="building" name="building" type="text" placeholder="e.g. Block A" aria-describedby="buildingError">
         <span class="error" id="buildingError" aria-live="polite"></span>
       </div>
       <div class="actions">

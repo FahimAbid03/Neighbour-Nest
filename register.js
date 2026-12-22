@@ -1,7 +1,8 @@
 const form = byId('registerForm');
 
-form.addEventListener('submit', function (event) {
+form.addEventListener('submit', async function (event) {
   event.preventDefault();
+  if (event.currentTarget.dataset.validating === 'yes') return;
   clearErrors();
   let valid = true;
 
@@ -24,7 +25,8 @@ form.addEventListener('submit', function (event) {
     showSuccess('confirm');
   }
 
-  if (valid) {
+  const serverValid = await validateWithPHP(event.currentTarget);
+  if (valid && serverValid) {
     const request = {
       id: Date.now(),
       name: value('name'),

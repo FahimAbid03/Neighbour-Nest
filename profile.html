@@ -9,25 +9,32 @@
   <script src="shared/common.js" defer></script>
   <script src="profile.js" defer></script>
 </head>
-<body data-page="profile" data-module="FAHIM">
+<body data-page="profile" data-module="FULL">
 <div class="app-shell">
-  <p class="demo-notice">Interactive frontend demo · Sample data only · FAHIM module</p>
+  <p class="demo-notice">Interactive frontend demo · Sample data only</p>
   <header class="topbar">
-    <a class="brand" href="index.html">Neighbour<span>Nest</span></a>
+    <a class="brand" href="feed.html">Neighbour<span>Nest</span></a>
     <span class="community">Greenview Community</span>
+    <form class="header-search" action="search.php" method="get">
+      <input class="top-search" name="q" type="search" aria-label="Search community posts" placeholder="Search community posts">
+      <button class="btn small secondary" type="submit">Search</button>
+    </form>
     <span class="user">Resident</span>
   </header>
   <div class="layout">
     <aside class="sidebar">
       <nav aria-label="Main navigation">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="login.html">Log in</a>
-        <a class="nav-link" href="register.html">Register</a>
+        <a class="nav-link" href="feed.html">Feed</a>
+        <a class="nav-link" href="help.html">Help &amp; sharing</a>
+        <a class="nav-link" href="events.html">Events</a>
+        <a class="nav-link" href="issues.html">Community Pulse</a>
+        <a class="nav-link" href="services.html">Local services</a>
         <a class="nav-link active" href="profile.html" aria-current="page">Profile</a>
       </nav>
       <div class="sidebar-bottom">
         <span>Greenview, Dhaka</span>
-        <a href="index.html">Module home</a>
+        <a href="index.html">Log out</a>
+        <a href="admin.html">Switch to admin demo</a>
       </div>
     </aside>
     <main class="main">

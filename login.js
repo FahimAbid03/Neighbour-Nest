@@ -1,7 +1,8 @@
 const form = byId('loginForm');
 
-form.addEventListener('submit', function (event) {
+form.addEventListener('submit', async function (event) {
   event.preventDefault();
+  if (event.currentTarget.dataset.validating === 'yes') return;
   clearErrors();
   let valid = true;
 
@@ -13,7 +14,8 @@ form.addEventListener('submit', function (event) {
     showSuccess('password');
   }
 
-  if (valid) {
+  const serverValid = await validateWithPHP(event.currentTarget);
+  if (valid && serverValid) {
     const returningApplicant = demo.account.requestId && value('email').toLowerCase() === demo.account.email.toLowerCase();
     if (returningApplicant && demo.account.status !== 'approved') {
       saveAndGo('membership.html', 'Here is your membership status.');
