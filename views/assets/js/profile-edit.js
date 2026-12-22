@@ -1,7 +1,7 @@
 const form = byId('profileForm');
-byId('name').value = demo.account.name;
-byId('email').value = demo.account.email;
-byId('building').value = demo.account.building;
+byId('name').value = app.account.name;
+byId('email').value = app.account.email;
+byId('building').value = app.account.building;
 
 form.addEventListener('submit', async function (event) {
   event.preventDefault();
@@ -37,12 +37,5 @@ form.addEventListener('submit', async function (event) {
     }
   }
 
-  const serverValid = await validateWithPHP(event.currentTarget);
-  if (valid && serverValid) {
-    demo.account.name = value('name');
-    demo.account.email = value('email');
-    demo.account.building = value('building');
-    const message = newPassword ? 'Profile saved. The password change was simulated.' : 'Profile saved.';
-    saveAndGo('profile.html', message);
-  }
+  if (valid) await submitForm(event.currentTarget);
 });
