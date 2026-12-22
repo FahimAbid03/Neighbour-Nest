@@ -1,18 +1,19 @@
+<?php defined('APP') or exit; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register | NeighbourNest</title>
-  <link rel="stylesheet" href="fahim.css">
-  <script src="shared/data.js" defer></script>
-  <script src="shared/common.js" defer></script>
-  <script src="register.js" defer></script>
+  <link rel="stylesheet" href="views/assets/css/fahim.css">
+  <?php require __DIR__.'/start.php'; ?>
+  <script src="views/assets/js/requests.js" defer></script>
+  <script src="views/assets/js/register.js" defer></script>
 </head>
-<body data-page="register" data-module="FULL">
+<body data-page="register">
 <main class="public">
   <div class="public-brand">
-    <a class="brand" href="index.html">Neighbour<span>Nest</span></a>
+    <a class="brand" href="index.php?page=index">Neighbour<span>Nest</span></a>
     <span class="tagline">Your neighbourhood, together.</span>
   </div>
   <div class="leaf one" aria-hidden="true"></div>
@@ -20,7 +21,7 @@
   <section class="public-card">
     <h1>Join NeighbourNest</h1>
     <p class="subtitle">Create your resident account.</p>
-    <form id="registerForm" method="post" action="register-validation.php" novalidate>
+    <form id="registerForm" method="post" action="index.php?action=register" novalidate>
       <div class="form-group">
         <label for="name">Full name</label>
         <input id="name" name="name" type="text" placeholder="Your full name" aria-describedby="nameError">
@@ -50,7 +51,7 @@
       </div>
       <button class="btn" type="submit">Request to join</button>
     </form>
-    <p class="note">An administrator will review your request. <a href="login.html">Already registered?</a></p>
+    <p class="note">An administrator will review your request. <a href="index.php?page=login">Already registered?</a></p>
   </section>
 </main>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
