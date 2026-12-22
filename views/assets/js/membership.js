@@ -1,5 +1,5 @@
-const request = demo.members.find(function (member) {
-  return member.id === demo.account.requestId;
+const request = app.members.find(function (member) {
+  return member.id === app.account.requestId;
 });
 
 if (!request) {
