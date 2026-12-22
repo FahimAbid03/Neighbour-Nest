@@ -732,3 +732,7 @@ input:focus, textarea:focus, select:focus {
 :where(body[data-page="profile-edit"]) #profileForm .note {
   margin-bottom: 12px;
 }
+
+[hidden]{display:none!important}
+.remember input{width:auto;height:auto}
+.panel,p,h2,.user{overflow-wrap:anywhere}
