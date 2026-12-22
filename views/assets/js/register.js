@@ -25,22 +25,5 @@ form.addEventListener('submit', async function (event) {
     showSuccess('confirm');
   }
 
-  const serverValid = await validateWithPHP(event.currentTarget);
-  if (valid && serverValid) {
-    const request = {
-      id: Date.now(),
-      name: value('name'),
-      building: value('building'),
-      status: 'Pending'
-    };
-    demo.members.push(request);
-    demo.account = {
-      name: request.name,
-      email: value('email'),
-      building: request.building,
-      status: 'pending',
-      requestId: request.id
-    };
-    saveAndGo('membership.html', 'Membership request submitted.');
-  }
+  if (valid) await submitForm(event.currentTarget);
 });
