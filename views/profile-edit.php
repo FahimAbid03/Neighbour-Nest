@@ -1,40 +1,41 @@
+<?php defined('APP') or exit; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edit profile | NeighbourNest</title>
-  <link rel="stylesheet" href="fahim.css">
-  <script src="shared/data.js" defer></script>
-  <script src="shared/common.js" defer></script>
-  <script src="profile-edit.js" defer></script>
+  <link rel="stylesheet" href="views/assets/css/fahim.css">
+  <?php require __DIR__.'/start.php'; ?>
+  <script src="views/assets/js/requests.js" defer></script>
+  <script src="views/assets/js/profile-edit.js" defer></script>
 </head>
-<body data-page="profile-edit" data-module="FULL">
+<body data-page="profile-edit">
 <div class="app-shell">
-  <p class="demo-notice">Interactive frontend demo · Sample data only</p>
   <header class="topbar">
-    <a class="brand" href="feed.html">Neighbour<span>Nest</span></a>
+    <a class="brand" href="index.php?page=feed">Neighbour<span>Nest</span></a>
     <span class="community">Greenview Community</span>
-    <form class="header-search" action="search.php" method="get">
+    <form class="header-search" action="index.php" method="get">
+      <input type="hidden" name="page" value="feed">
       <input class="top-search" name="q" type="search" aria-label="Search community posts" placeholder="Search community posts">
       <button class="btn small secondary" type="submit">Search</button>
     </form>
-    <span class="user">Resident</span>
+    <span class="user"><?= htmlspecialchars($user["name"]) ?></span>
   </header>
   <div class="layout">
     <aside class="sidebar">
       <nav aria-label="Main navigation">
-        <a class="nav-link" href="feed.html">Feed</a>
-        <a class="nav-link" href="help.html">Help &amp; sharing</a>
-        <a class="nav-link" href="events.html">Events</a>
-        <a class="nav-link" href="issues.html">Community Pulse</a>
-        <a class="nav-link" href="services.html">Local services</a>
-        <a class="nav-link active" href="profile.html" aria-current="page">Profile</a>
+        <a class="nav-link" href="index.php?page=feed">Feed</a>
+        <a class="nav-link" href="index.php?page=help">Help &amp; sharing</a>
+        <a class="nav-link" href="index.php?page=events">Events</a>
+        <a class="nav-link" href="index.php?page=issues">Community Pulse</a>
+        <a class="nav-link" href="index.php?page=services">Local services</a>
+        <a class="nav-link active" href="index.php?page=profile" aria-current="page">Profile</a>
       </nav>
       <div class="sidebar-bottom">
         <span>Greenview, Dhaka</span>
-        <a href="index.html">Log out</a>
-        <a href="admin.html">Switch to admin demo</a>
+        <button type="button" class="btn secondary small" id="logout">Log out</button>
+        <?php if ($admin): ?><a href="index.php?page=admin">Admin dashboard</a><?php endif; ?>
       </div>
     </aside>
     <main class="main">
@@ -42,7 +43,7 @@
         <h1>Manage your account</h1>
       </header>
       <section class="panel form-panel">
-        <form id="profileForm" method="post" action="profile-edit-validation.php" novalidate>
+        <form id="profileForm" method="post" action="index.php?action=profile-edit" novalidate>
           <div class="form-group">
             <label for="name">Full name</label>
             <input id="name" name="name" type="text" placeholder="Your full name" aria-describedby="nameError">
@@ -76,7 +77,7 @@
           <p class="note">Leave password fields empty to keep your current password.</p>
           <div class="actions">
             <button class="btn" type="submit">Save changes</button>
-            <a class="btn secondary" href="profile.html">Cancel</a>
+            <a class="btn secondary" href="index.php?page=profile">Cancel</a>
           </div>
         </form>
       </section>
